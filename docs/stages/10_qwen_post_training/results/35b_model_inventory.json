@@ -1,0 +1,13 @@
+{
+  "model_id": "Qwen/Qwen3.5-35B-A3B-Base",
+  "revision": "0f0813072d2358973511097385626f21fcb6d422",
+  "server_path": "/root/autodl-tmp/stage10-models/Qwen3.5-35B-A3B-Base",
+  "indexed_shards": 14,
+  "indexed_tensors": 1811,
+  "index_metadata_total_bytes": 71903655008,
+  "present_shard_bytes": 71903877960,
+  "missing_shards": 0,
+  "incomplete_files": 0,
+  "config_class": "Qwen3_5MoeConfig",
+  "status": "完整权重已落盘；真实capacity run已在RTX 6000D上完成4次QLoRA更新。"
+}

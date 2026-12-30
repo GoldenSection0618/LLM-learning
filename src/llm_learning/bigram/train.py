@@ -140,7 +140,11 @@ def append_metric(path: Path, metric: dict[str, float | int]) -> None:
         file.write(json.dumps(metric) + "\n")
 
 
-def train(config: TrainConfig, resume: Path | None = None) -> dict[str, object]:
+def train(
+    config: TrainConfig,
+    resume: Path | None = None,
+    evaluate_before_training: bool = False,
+) -> dict[str, object]:
     seed_everything(config.seed)
     device = resolve_device(config.device)
 
@@ -229,6 +233,19 @@ def train(config: TrainConfig, resume: Path | None = None) -> dict[str, object]:
 
     latest_checkpoint = config.checkpoint_dir / "latest.pt"
     model.train()
+    if evaluate_before_training and resume is None:
+        initial_metric: dict[str, float | int] = {
+            "step": 0,
+            "train_loss": evaluate(model, train_eval_loader, config.eval_batches, device),
+            "validation_loss": evaluate(model, validation_loader, config.eval_batches, device),
+        }
+        history.append(initial_metric)
+        append_metric(metrics_path, initial_metric)
+        print(
+            f"step={0:5d} train_loss={initial_metric['train_loss']:.4f} "
+            f"validation_loss={initial_metric['validation_loss']:.4f}"
+        )
+
     for step in range(start_step + 1, config.max_steps + 1):
         inputs, targets = next(train_iterator)
         inputs = inputs.to(device, non_blocking=True)

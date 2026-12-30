@@ -37,11 +37,12 @@ def run_experiment(
             output_dir=output_root / name,
             checkpoint_dir=checkpoint_root / name,
         )
-        result = train(config)
+        result = train(config, evaluate_before_training=True)
         history = result["history"]
         results[name] = {
             "learning_rate": learning_rate,
-            "initial_validation_loss": history[0]["validation_loss"],
+            "step_0_validation_loss": history[0]["validation_loss"],
+            "step_1_validation_loss": history[1]["validation_loss"],
             "final_validation_loss": history[-1]["validation_loss"],
             "generated_text": result["generated_text"],
         }
@@ -59,21 +60,22 @@ def run_experiment(
         "对照组和错误组使用相同的数据、随机种子、模型和训练步数。",
         "实验只改变学习率。",
         "",
-        "| 实验 | 学习率 | 初始验证损失 | 最终验证损失 |",
-        "| --- | ---: | ---: | ---: |",
+        f"| 实验 | 学习率 | 更新前验证损失 | 第 1 步后验证损失 | 第 {steps} 步后验证损失 |",
+        "| --- | ---: | ---: | ---: | ---: |",
     ]
 
     for name, values in results.items():
         report.append(
             f"| {name} | {values['learning_rate']} | "
-            f"{values['initial_validation_loss']:.4f} | "
+            f"{values['step_0_validation_loss']:.4f} | "
+            f"{values['step_1_validation_loss']:.4f} | "
             f"{values['final_validation_loss']:.4f} |"
         )
     report.extend(
         [
             "",
             "生成样本和原始数值保存在 `fault_experiment.json`。",
-            "过大的学习率会造成更高或更不稳定的损失，并降低生成质量。",
+            "第 1 步已完成一次参数更新，因此两组从这一步开始出现差异。",
         ]
     )
     (output_root / "fault_report.md").write_text(

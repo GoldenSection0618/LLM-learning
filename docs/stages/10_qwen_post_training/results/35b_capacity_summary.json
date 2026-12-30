@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen3.5-35B-A3B-Base",
+  "revision": "0f0813072d2358973511097385626f21fcb6d422",
+  "purpose": "MoE expert-only QLoRA capacity run；不用于能力评估",
+  "configuration": {
+    "quantization": "NF4 4-bit，double quantization，BF16计算",
+    "attention_backend": "sdpa",
+    "linear_attention_backend": "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule",
+    "lora_targets": ["mlp.experts.gate_up_proj", "mlp.experts.down_proj"],
+    "lora_rank": 4,
+    "lora_alpha": 8,
+    "batch": 1,
+    "max_length": 512,
+    "training_rows": 4,
+    "optimizer_updates": 4
+  },
+  "parameter_counts": {
+    "static_full_model_structure": 35107181936,
+    "static_active_text_scope": 3454988928,
+    "runtime_trainable_lora": 230686720
+  },
+  "rtx_5090_attempts": [
+    {
+      "allocator": "default",
+      "result": "CUDA OOM during 4-bit weight loading",
+      "loaded_tensors": 325,
+      "total_tensors": 693,
+      "process_memory_gib": 30.79,
+      "training_started": false
+    },
+    {
+      "allocator": "expandable_segments",
+      "result": "CUDA OOM during 4-bit weight loading",
+      "loaded_tensors": 333,
+      "total_tensors": 693,
+      "process_memory_gib": 31.33,
+      "training_started": false
+    }
+  ],
+  "rtx_6000d_run": {
+    "gpu": "NVIDIA RTX 6000D",
+    "gpu_memory_gib": 83.049,
+    "status": "training_complete",
+    "global_step": 4,
+    "losses": [0.6462481021881104, 0.43982118368148804, 0.9548713564872742, 0.6435562968254089],
+    "train_loss": 0.6711242347955704,
+    "adapter_changed": true,
+    "nonzero_finite_gradient": true,
+    "supervised_tokens": 421,
+    "update_seconds": [2.4092013593763113, 1.9288929998874664, 1.994227203540504, 2.0446408204734325],
+    "total_supervised_tokens_per_second": 50.256880804479906,
+    "steady_supervised_tokens_per_second_excluding_first_update": 49.432274318374894,
+    "peak_training_allocated_gib": 67.39889144897461,
+    "adapter_sha256": "a64262e089cb0226ddeb2b871e90408fe0462667dff7dd619875b12c9150096b"
+  },
+  "server_run_directory": "/root/autodl-tmp/stage10-runs/capacity-35b-a3b-v1",
+  "notes": [
+    "5090两次失败都发生在LoRA注入和训练之前，因此降低训练batch或LoRA rank不能解决加载容量不足。",
+    "6000D首次成功加载并注入LoRA后，项目审计遗漏target_parameters接口而退出；修复审计连接后，同一训练配置完整运行。",
+    "四条短数据只验证训练链路、资源占用和初步吞吐，不代表35B微调后的任务能力。"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "purpose": "stage10-portable-learning-results",
+  "portable": {
+    "comparison": "comparison.csv",
+    "summary": "summary.json",
+    "loss_plot": "loss.png",
+    "training_summary": "training_summary.json",
+    "2b_summary": "2b_summary.json",
+    "executed_training_configs": "executed_training_configs.json",
+    "35b_model_inventory": "35b_model_inventory.json",
+    "35b_capacity_summary": "35b_capacity_summary.json",
+    "training_example": "training_example.json",
+    "generation_example": "generation_example.json"
+  },
+  "server_only": {
+    "models": "/root/autodl-tmp/stage10-models",
+    "selected_9b_adapter": "/root/autodl-tmp/stage10-runs/sft-9b-v2/attempt-01/adapter_model.safetensors",
+    "resumable_9b_checkpoint": "/root/autodl-tmp/stage10-runs/sft-9b-v2/attempt-01/checkpoint-436",
+    "base_9b_evaluation": "/root/autodl-tmp/stage10-runs/base-9b-v5-batch96",
+    "sft_9b_evaluation": "/root/autodl-tmp/stage10-runs/sft-9b-v2-evaluation",
+    "sft_2b_experiment": "/root/autodl-tmp/stage10-runs/sft-2b-experiment-v1",
+    "capacity_35b_run": "/root/autodl-tmp/stage10-runs/capacity-35b-a3b-v1",
+    "capacity_35b_rtx5090_failures": [
+      "/root/autodl-tmp/stage10-runs/capacity-35b-a3b-v1-attempt-01-load-oom",
+      "/root/autodl-tmp/stage10-runs/capacity-35b-a3b-v1-attempt-02-expandable-load-oom"
+    ]
+  },
+  "selected_9b_adapter_sha256": "21173af2e10a88d1b3454763ba2eafba8b185986dd3872e92bb658fc0708d30b",
+  "capacity_35b_adapter_sha256": "a64262e089cb0226ddeb2b871e90408fe0462667dff7dd619875b12c9150096b",
+  "local_transfer_package": "exports/stage10/Qwen3.5-9B-GSM8K-QLoRA",
+  "notes": [
+    "服务器路径只用于定位，不是本机存在性条件。",
+    "训练中间checkpoint、兼容实验大型权重和batch训练测试已清理；正式436步adapter与checkpoint保留。",
+    "完整评估明细留在服务器，便携目录保存最终汇总和学习样例。",
+    "35B容量实验已完成；便携摘要保存结果，四步adapter与checkpoint留在服务器。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "model_id": "Qwen/Qwen3.5-35B-A3B-Base",
+  "revision": "0f0813072d2358973511097385626f21fcb6d422",
+  "scope": "仅架构审计资料；未下载权重分片",
+  "integrity": "下载前将固定 revision 响应的 Git blob SHA-1 与 HTTP ETag 精确比较；sha256 为收到的原始文件字节的本地摘要，供保存后及离线复现时核对，不标作官方 SHA-256。",
+  "files": {
+    "config.json": {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base/resolve/0f0813072d2358973511097385626f21fcb6d422/config.json",
+      "bytes": 3544,
+      "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944",
+      "git_blob_sha1": "2fd92bfc9ee58bd0274ad207d4120c3e7458dde8"
+    },
+    "README.md": {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base/resolve/0f0813072d2358973511097385626f21fcb6d422/README.md",
+      "bytes": 3822,
+      "sha256": "60d1e23113fb47e636b3e205fb18e722eddbda152da4301ba7fd9b4395184a4c",
+      "git_blob_sha1": "365b801524a6e5e4822819b48efd28f53f75e1ac"
+    },
+    "model.safetensors.index.json": {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base/resolve/0f0813072d2358973511097385626f21fcb6d422/model.safetensors.index.json",
+      "bytes": 187463,
+      "sha256": "a0359304182957280428cf714879ca6a58b81001f8b03c427f80bf1c5beebb8d",
+      "git_blob_sha1": "3783512ba1b083e48cec2c17d5fd99ea8544fbc8"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 410" role="img" aria-labelledby="title desc">
+  <title id="title">TinyGPT forward 两行折返路线图</title>
+  <desc id="desc">第一行从 token IDs 和位置编号开始，经过两种 embedding、逐元素相加和 embedding dropout；随后在右侧向下转弯，第二行从四个 Transformer blocks 向左经过 final LayerNorm 和 LM head，并在提供 targets 时计算交叉熵 loss。</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#353535"/>
+    </marker>
+    <style>
+      .input-node { fill: #f4f4f5; stroke: #52525b; stroke-width: 1.8; }
+      .embedding-node { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.8; }
+      .block-node { fill: #d9e8ff; stroke: #2563eb; stroke-width: 1.8; }
+      .output-node { fill: #ffe1bf; stroke: #d97706; stroke-width: 1.8; }
+      .loss-node { fill: #ffe4e6; stroke: #e11d48; stroke-width: 1.8; }
+      .edge { fill: none; stroke: #353535; stroke-width: 1.8; marker-end: url(#arrow); }
+      .optional-edge { fill: none; stroke: #6b5560; stroke-width: 1.8; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+      .label { fill: #303038; font: 21px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; dominant-baseline: middle; }
+      .small-label { fill: #303038; font: 17px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; dominant-baseline: middle; }
+      .note { fill: #6b5560; font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- 两条输入支路。 -->
+  <rect class="input-node" x="20" y="30" width="170" height="58"/>
+  <text class="label" x="105" y="51">token IDs</text>
+  <text class="small-label" x="105" y="75">[B,T]</text>
+
+  <rect class="embedding-node" x="260" y="30" width="200" height="58"/>
+  <text class="label" x="360" y="51">token embedding</text>
+  <text class="small-label" x="360" y="75">[B,T,D]</text>
+
+  <rect class="input-node" x="20" y="120" width="170" height="58"/>
+  <text class="small-label" x="105" y="141">位置编号 0…T-1</text>
+  <text class="small-label" x="105" y="165">[T]</text>
+
+  <rect class="embedding-node" x="260" y="120" width="200" height="58"/>
+  <text class="small-label" x="360" y="141">position embedding</text>
+  <text class="small-label" x="360" y="165">[T,D]</text>
+
+  <path class="edge" d="M 190 59 H 260"/>
+  <path class="edge" d="M 190 149 H 260"/>
+
+  <!-- 两种 embedding 汇合，第一行继续向右。 -->
+  <rect class="embedding-node" x="530" y="75" width="180" height="58"/>
+  <text class="small-label" x="620" y="96">逐元素相加 U</text>
+  <text class="small-label" x="620" y="120">[B,T,D]</text>
+
+  <path class="edge" d="M 460 59 H 490 V 92 H 530"/>
+  <path class="edge" d="M 460 149 H 500 V 116 H 530"/>
+
+  <rect class="embedding-node" x="780" y="75" width="190" height="58"/>
+  <text class="small-label" x="875" y="96">embedding dropout</text>
+  <text class="small-label" x="875" y="120">H⁽⁰⁾ [B,T,D]</text>
+
+  <path class="edge" d="M 710 104 H 780"/>
+
+  <!-- embedding dropout 后在右端向下转弯，第二行从右向左。 -->
+  <rect class="block-node" x="800" y="230" width="180" height="58"/>
+  <text class="small-label" x="890" y="251">4 个 blocks</text>
+  <text class="small-label" x="890" y="275">H⁽⁰⁾ → H⁽⁴⁾</text>
+
+  <path class="edge" d="M 970 104 H 1020 V 259 H 980"/>
+
+  <rect class="output-node" x="570" y="230" width="190" height="58"/>
+  <text class="small-label" x="665" y="251">final LayerNorm</text>
+  <text class="small-label" x="665" y="275">[B,T,D]</text>
+
+  <path class="edge" d="M 800 259 H 760"/>
+
+  <rect class="output-node" x="330" y="230" width="200" height="58"/>
+  <text class="small-label" x="430" y="251">LM head: Linear(D,V)</text>
+  <text class="small-label" x="430" y="275">logits [B,T,V]</text>
+
+  <path class="edge" d="M 570 259 H 530"/>
+
+  <rect class="loss-node" x="90" y="230" width="180" height="58"/>
+  <text class="small-label" x="180" y="251">cross entropy</text>
+  <text class="small-label" x="180" y="275">标量 loss</text>
+
+  <path class="optional-edge" d="M 330 259 H 270"/>
+  <text class="note" x="300" y="245">可选</text>
+
+  <rect class="input-node" x="90" y="330" width="180" height="58"/>
+  <text class="small-label" x="180" y="351">targets</text>
+  <text class="small-label" x="180" y="375">[B,T]</text>
+
+  <path class="optional-edge" d="M 180 330 V 288"/>
+  <text class="note" x="260" y="315">提供 targets 时</text>
+</svg>

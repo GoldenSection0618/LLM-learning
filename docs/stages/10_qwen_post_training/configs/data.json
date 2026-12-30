@@ -1,0 +1,35 @@
+{
+  "gsm8k": {
+    "dataset_id": "openai/gsm8k",
+    "config": "main",
+    "revision": "740312a",
+    "split_manifest": "docs/stages/08_distillation/configs/gsm8k_split_v1.json",
+    "train_rows": 6973,
+    "development_rows": 500,
+    "test_rows": 1319,
+    "train_purpose": "普通 QLoRA SFT",
+    "development_purpose": "配置调试、checkpoint 选择与固定评估",
+    "test_purpose": "最终评估"
+  },
+  "math_500": {
+    "dataset_id": "HuggingFaceH4/MATH-500",
+    "revision": "6e4ed1a",
+    "rows": 500,
+    "purpose": "高难度泛化评估"
+  },
+  "regression": {
+    "ifeval": {
+      "dataset_id": "google/IFEval",
+      "revision": "966cd89"
+    },
+    "mmlu": {
+      "dataset_id": "cais/mmlu",
+      "revision": "c30699e"
+    },
+    "truthfulqa_multiple_choice": {
+      "dataset_id": "truthfulqa/truthful_qa",
+      "revision": "741b827"
+    },
+    "purpose": "只读通用回归评估"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "row_id": 1458,
+  "generation_config": {
+    "batch_size": 4,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "eos_token_id": 248046,
+    "pad_token_id": 248044
+  },
+  "prompt": "<|im_start|>user\nStefan goes to a restaurant to eat dinner with his family. They order an appetizer that costs $10 and 4 entrees that are $20 each. If they tip 20% of the total for the waiter, what is the total amount of money that they spend at the restaurant?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "before": {
+    "text": "The total cost of the meal is $10 + 4 * $20 = $90.\n\nThe tip is 20% of $90, which is $18.\n\nThe total amount spent is $90 + $18 = $108.\n\n**Answer:**",
+    "generated_tokens": 64
+  },
+  "after_step_436": {
+    "text": "The 4 entrees cost 4 * $20 = $<<4*20=80>>80.\nThe total cost of the food is $10 + $80 = $<<10+80=90>>90.\nThe tip is 20%",
+    "generated_tokens": 64
+  },
+  "reload_batch_match": true,
+  "source": "9B正式训练保存输出与独立重载记录；便携副本"
+}

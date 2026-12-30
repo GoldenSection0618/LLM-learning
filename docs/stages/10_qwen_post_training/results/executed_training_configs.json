@@ -1,0 +1,44 @@
+{
+  "purpose": "记录实际运行条件；当前YAML另作为节省存储的可重跑模板。",
+  "2b_development": {
+    "model_revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+    "data": "GSM8K固定训练区；训练512条，development固定16条",
+    "steps": "32+4 resume，完整日程36步",
+    "batch": 1,
+    "gradient_accumulation": 16,
+    "max_length": 2048,
+    "lora": {"rank": 16, "alpha": 32, "dropout": 0.05},
+    "quantization": "NF4 4-bit，double quantization，BF16计算",
+    "save_steps": 16,
+    "save_total_limit": null,
+    "server_run_record": "/root/autodl-tmp/stage10-runs/sft-2b-experiment-v1/train/run.json"
+  },
+  "9b_formal": {
+    "model_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+    "data": "GSM8K固定训练区6973条；development固定500条",
+    "steps": "一轮，436次更新",
+    "batch": 4,
+    "gradient_accumulation": 4,
+    "max_length": 2048,
+    "lora": {"rank": 16, "alpha": 32, "dropout": 0.05},
+    "quantization": "NF4 4-bit，double quantization，BF16计算",
+    "recovery_save_steps": 25,
+    "evaluation_steps": [100, 200, 300, 400, 436],
+    "save_total_limit": null,
+    "server_run_record": "/root/autodl-tmp/stage10-runs/sft-9b-v2/attempt-01/run.json"
+  },
+  "35b_capacity": {
+    "model_revision": "0f0813072d2358973511097385626f21fcb6d422",
+    "data": "GSM8K固定训练区4条；只验证容量和真实更新",
+    "steps": 4,
+    "batch": 1,
+    "gradient_accumulation": 1,
+    "max_length": 512,
+    "lora": {"rank": 4, "alpha": 8, "dropout": 0.0, "scope": "routed expert gate_up_proj与down_proj"},
+    "quantization": "NF4 4-bit，double quantization，BF16计算",
+    "gpu": "NVIDIA RTX 6000D 84GB",
+    "save_steps": 4,
+    "save_total_limit": 1,
+    "server_run_record": "/root/autodl-tmp/stage10-runs/capacity-35b-a3b-v1/run.json"
+  }
+}

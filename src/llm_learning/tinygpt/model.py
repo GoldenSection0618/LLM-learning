@@ -41,6 +41,7 @@ class CausalSelfAttention(nn.Module):
                 dtype=torch.bool,
             )
         )
+        self.causal_mask: torch.Tensor
         self.register_buffer(
             "causal_mask",
             causal_mask,
@@ -137,9 +138,9 @@ class TransformerBlock(nn.Module):
 
     def __init__(self, config: ModelConfig) -> None:
         super().__init__()
-        self.attention_norm = nn.LayerNorm(config.d_model)
+        self.attention_norm = nn.LayerNorm(config.d_model, eps=1e-6)
         self.attention = CausalSelfAttention(config)
-        self.mlp_norm = nn.LayerNorm(config.d_model)
+        self.mlp_norm = nn.LayerNorm(config.d_model, eps=1e-6)
         self.mlp = FeedForward(config)
 
     def forward(
@@ -189,7 +190,7 @@ class TinyGPT(nn.Module):
                 for _ in range(config.num_layers)
             ]
         )
-        self.final_norm = nn.LayerNorm(config.d_model)
+        self.final_norm = nn.LayerNorm(config.d_model, eps=1e-6)
         self.lm_head = nn.Linear(
             config.d_model,
             config.vocab_size,

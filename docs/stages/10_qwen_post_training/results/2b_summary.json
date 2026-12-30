@@ -1,0 +1,20 @@
+{
+  "model": "Qwen3.5-2B-Base",
+  "method": "QLoRA development run",
+  "initial_steps": 32,
+  "resumed_to_step": 36,
+  "trainable_parameters": 16819200,
+  "development_loss": {
+    "16": 0.64308,
+    "32": 0.55371,
+    "36": 0.55150
+  },
+  "retained_adapters": {
+    "32": "/root/autodl-tmp/stage10-runs/sft-2b-experiment-v1/train/adapter_model.safetensors",
+    "36": "/root/autodl-tmp/stage10-runs/sft-2b-experiment-v1/resume/adapter_model.safetensors"
+  },
+  "merge_check": "BF16合并的4条输入相对L2差为5.31%至7.95%，未通过原2%阈值。",
+  "executed_save_total_limit": null,
+  "current_template_save_total_limit": 2,
+  "notes": "32+4步训练与恢复已经完成；中间checkpoint、optimizer和重复tokenizer已清理，当前YAML是节省存储的重跑模板。"
+}

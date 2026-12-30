@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" role="img" aria-labelledby="title desc">
+  <title id="title">Pre-LN Transformer block 数据流</title>
+  <desc id="desc">第一行从左向右执行 LayerNorm 和多头注意力并完成第一条残差连接，随后在右侧向下转弯；第二行从右向左执行 LayerNorm 和 MLP，并完成第二条残差连接。</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#353535"/>
+    </marker>
+    <style>
+      .state-node { fill: #f4f4f5; stroke: #52525b; stroke-width: 1.8; }
+      .attention-node { fill: #d9e8ff; stroke: #2563eb; stroke-width: 1.8; }
+      .mlp-node { fill: #ffe1bf; stroke: #d97706; stroke-width: 1.8; }
+      .edge { fill: none; stroke: #353535; stroke-width: 1.8; marker-end: url(#arrow); }
+      .label { fill: #303038; font: 22px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; dominant-baseline: middle; }
+      .note { fill: #55555f; font: 16px system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; }
+      .attention-note { fill: #1d4ed8; }
+      .mlp-note { fill: #b45309; }
+    </style>
+  </defs>
+
+  <!-- 第一行：Attention 子层，数据从左向右流动。 -->
+  <rect class="state-node" x="20" y="40" width="150" height="58"/>
+  <text class="label" x="95" y="69">H_in</text>
+
+  <rect class="attention-node" x="210" y="40" width="150" height="58"/>
+  <text class="label" x="285" y="69">LayerNorm</text>
+
+  <rect class="attention-node" x="400" y="40" width="150" height="58"/>
+  <text class="label" x="475" y="69">MHA</text>
+
+  <rect class="attention-node" x="590" y="40" width="150" height="58"/>
+  <text class="label" x="665" y="69">逐元素相加</text>
+
+  <rect class="state-node" x="780" y="40" width="150" height="58"/>
+  <text class="label" x="855" y="69">H_attn</text>
+
+  <path class="edge" d="M 170 69 H 210"/>
+  <path class="edge" d="M 360 69 H 400"/>
+  <path class="edge" d="M 550 69 H 590"/>
+  <path class="edge" d="M 740 69 H 780"/>
+
+  <!-- 第一条残差路径。 -->
+  <path class="edge" d="M 95 98 V 145 H 665 V 98"/>
+  <text class="note attention-note" x="380" y="137">残差路径</text>
+
+  <!-- 在右端向下转弯，第二行从右向左流动。 -->
+  <path class="edge" d="M 930 69 H 980 V 249 H 930"/>
+
+  <rect class="mlp-node" x="780" y="220" width="150" height="58"/>
+  <text class="label" x="855" y="249">LayerNorm</text>
+
+  <rect class="mlp-node" x="570" y="220" width="150" height="58"/>
+  <text class="label" x="645" y="249">MLP</text>
+
+  <rect class="mlp-node" x="360" y="220" width="150" height="58"/>
+  <text class="label" x="435" y="249">逐元素相加</text>
+
+  <rect class="state-node" x="150" y="220" width="150" height="58"/>
+  <text class="label" x="225" y="249">H_out</text>
+
+  <path class="edge" d="M 780 249 H 720"/>
+  <path class="edge" d="M 570 249 H 510"/>
+  <path class="edge" d="M 360 249 H 300"/>
+
+  <!-- 第二条残差路径与 MLP 路径使用同一个 H_attn。 -->
+  <path class="edge" d="M 980 249 V 330 H 435 V 278"/>
+  <text class="note mlp-note" x="705" y="322">残差路径</text>
+</svg>

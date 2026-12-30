@@ -1,0 +1,3 @@
+# Preserve the original bytes recorded in sources.json and completed.json.
+configs/35b-architecture/README.md -text whitespace=-blank-at-eol
+results/comparison.csv -text whitespace=cr-at-eol

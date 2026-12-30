@@ -1,0 +1,18 @@
+{
+  "model": "Qwen3.5-9B-Base",
+  "method": "QLoRA SFT",
+  "training_rows": 6973,
+  "epochs": 1,
+  "global_steps": 436,
+  "trainable_parameters": 43278336,
+  "effective_supervised_tokens": 878874,
+  "train_loss": 0.40016044,
+  "selected_step": 436,
+  "selected_development_loss": 0.3785401583,
+  "selected_adapter_sha256": "21173af2e10a88d1b3454763ba2eafba8b185986dd3872e92bb658fc0708d30b",
+  "peak_allocated_gpu_gib": 14.0607,
+  "update_seconds": 847.799386,
+  "executed_save_total_limit": null,
+  "current_template_save_total_limit": 2,
+  "notes": "便携训练摘要；原运行保存18个checkpoint，整理后只保留完整checkpoint-436。当前YAML是节省存储的重跑模板。"
+}

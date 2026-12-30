@@ -1,0 +1,18 @@
+{
+  "development": {
+    "model_id": "Qwen/Qwen3.5-2B-Base",
+    "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+    "purpose": "数据、chat template 与训练配置调试"
+  },
+  "formal_sft": {
+    "model_id": "Qwen/Qwen3.5-9B-Base",
+    "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+    "purpose": "正式 QLoRA SFT 与蒸馏专题 Student 基线"
+  },
+  "moe_capacity": {
+    "model_id": "Qwen/Qwen3.5-35B-A3B-Base",
+    "revision": "0f0813072d2358973511097385626f21fcb6d422",
+    "local_path": "/root/autodl-tmp/stage10-models/Qwen3.5-35B-A3B-Base",
+    "purpose": "一次固定的短 QLoRA capacity run"
+  }
+}

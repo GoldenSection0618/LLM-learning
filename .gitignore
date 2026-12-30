@@ -37,6 +37,7 @@ cache/
 # Training outputs
 checkpoints/
 outputs/
+exports/
 runs/
 logs/
 wandb/

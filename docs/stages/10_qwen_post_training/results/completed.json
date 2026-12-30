@@ -1,0 +1,10 @@
+{
+  "scope": "closeout_summary_only_not_full_stage_acceptance",
+  "files": {
+    "summary.json": "6d10be720da365dc1ecc0d516ac10687670ef38bf073897897b4ab165ae820a9",
+    "server-assets-historical.json": "93d604bb3e2a227f54ddf4c2d2cb7cf18c9eb384a668581e3e5593fde133c2ed",
+    "comparison.csv": "84604eb5a5288883b48ba55b4e5bf5da8cd6f438cb31e7bcb20a632cbc584435",
+    "loss.png": "60d92090bafd946c0f38385140862bb84eaff8abbffa69c24bdde9db2d8427f3",
+    "35b_capacity_summary.json": "be0b1872d8081743786025fb29a607d77af9f3f884db2f932f988f39df102381"
+  }
+}
